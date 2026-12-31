@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Norelle Baring</title>
+
+<style>
+:root {
+    --bg: #F5EBDD;
+    --card: #FFFDF8;
+    --text: #3B2630;
+    --accent: #A83246;
+    --navy: #701F32;
+    --muted: #806B6B;
+    --line: #E8D5C9;
+}
+
+body.dark {
+    --bg: #21151A;
+    --card: #342128;
+    --text: #F8EEE5;
+    --accent: #D66A78;
+    --navy: #160D11;
+    --muted: #D0B9B8;
+    --line: #563641;
+}
+*
+{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background .3s, color .3s;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #F5EBDD;
+    font-size: 25px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #FFFDF8;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #E7B9B5;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    background: #8A293D;
+    transform: translateY(-2px);
+}
+
+.hero {
+    max-width: 1150px;
+    margin: 65px auto;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 270px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h3 {
+    color: var(--navy);
+    margin-bottom: 18px;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+body.dark .hero h3 {
+    color: #E7B9B5;
+}
+
+.hero p {
+    color: var(--muted);
+    margin-bottom: 25px;
+    font-family: Arial, sans-serif;
+}
+
+.hero img {
+    width: 340px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 170px 170px 20px 20px;
+    border: 7px solid var(--card);
+    outline: 2px solid var(--accent);
+    box-shadow: 0 15px 35px #4B1E2820;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+}
+
+section {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 38px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #4B1E2808;
+}
+
+section h2 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+body.dark section h2 {
+    color: #E7B9B5;
+}
+
+section p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 65px;
+    font-family: Arial, sans-serif;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        margin: 25px auto;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero img {
+        width: min(100%, 320px);
+        height: 380px;
+    }
+
+    section {
+        margin: 20px;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NORELLE.</div>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="project.html">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <button id="themeButton" onclick="toggleMode()">☀️ Light Mode</button>
+</header>
+
+<main>
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">WELCOME TO MY PERSONAL PORTFOLIO</p>
+
+            <h1>Hello, I'm <span>Norelle Baring</span></h1>
+
+            <h3>Student | Technology Enthusiast</h3>
+
+            <p>
+                Welcome to my personal website! I am a student
+                at Shu-Te University with an interest in
+                technology, creativity, and continuous learning.
+                This portfolio shares my educational journey,
+                personal interests, and academic project ideas.
+            </p>
+
+            <a href="about.html" class="btn">Discover My Story</a>
+
+        </div>
+
+        <img
+            src="asset/image/image.jpg"
+            alt="Norelle Baring profile picture"
+        >
+
+    </div>
+
+    <section>
+        <h2>A Little About Me</h2>
+        <p>
+            I believe that learning is a continuous journey.
+            I enjoy discovering new ideas, improving my
+            abilities, and exploring how technology can
+            make everyday activities more convenient.
+        </p>
+    </section>
+
+    <section>
+        <h2>My Interests</h2>
+        <p>
+            Information Technology, Web Development,
+            Digital Creativity, Computer Systems,
+            Education, and Personal Growth.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Norelle Baring | Personal Portfolio</p>
+</footer>
+
+<script>
+function applyTheme() {
+    const theme = localStorage.getItem("norelle-theme") || "light";
+
+    document.body.classList.toggle("dark", theme === "dark");
+
+    document.getElementById("themeButton").textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+function toggleMode() {
+    const isDark = document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "norelle-theme",
+        isDark ? "dark" : "light"
+    );
+
+    applyTheme();
+}
+
+applyTheme();
+</script>
+
+</body>
+</html>

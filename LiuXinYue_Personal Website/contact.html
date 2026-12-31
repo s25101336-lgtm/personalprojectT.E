@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Norelle Baring</title>
+
+<style>
+:root {
+    --bg:#F5EBDD;
+    --card:#FFFDF8;
+    --text:#3B2630;
+    --accent:#A83246;
+    --navy:#701F32;
+    --muted:#806B6B;
+    --line:#E8D5C9;
+}
+
+body.dark {
+    --bg:#21151A;
+    --card:#342128;
+    --text:#F8EEE5;
+    --accent:#D66A78;
+    --navy:#160D11;
+    --muted:#D0B9B8;
+    --line:#563641;
+}
+*
+{ margin:0; padding:0; box-sizing:border-box; }
+
+
+body {
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    transition:.3s;
+}
+
+header {
+    background:var(--navy);
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    color:#F5EBDD;
+    font-size:25px;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+nav { display:flex; gap:24px; flex-wrap:wrap; }
+
+nav a {
+    color:white;
+    text-decoration:none;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
+nav a:hover, nav a.active { color:#E7B9B5; }
+
+button {
+    background:var(--accent);
+    color:white;
+    border:0;
+    border-radius:25px;
+    padding:11px 20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover { background:#8A293D; }
+
+main {
+    max-width:900px;
+    margin:65px auto;
+    padding:20px;
+}
+
+.contact-heading {
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.contact-heading h1 {
+    color:var(--navy);
+    font-size:43px;
+}
+
+body.dark .contact-heading h1 { color:#E7B9B5; }
+
+.contact-heading p {
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+}
+
+.contact-box {
+    background:var(--card);
+    padding:42px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 10px 30px #4B1E2810;
+}
+
+.contact-item {
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.contact-item:last-child {
+    border-bottom:none;
+}
+
+.contact-item h3 {
+    color:var(--accent);
+    font-size:17px;
+    margin-bottom:5px;
+}
+
+.contact-item p {
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+    overflow-wrap:anywhere;
+}
+
+.contact-item a {
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.contact-item a:hover {
+    text-decoration:underline;
+}
+
+.email-button {
+    display:inline-block;
+    background:var(--navy);
+    color:white;
+    padding:12px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-family:Arial,sans-serif;
+    margin-top:25px;
+    transition:.3s;
+}
+
+.email-button:hover {
+    background:var(--accent);
+}
+
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:65px;
+    font-family:Arial,sans-serif;
+}
+
+@media(max-width:700px) {
+    header { justify-content:center; text-align:center; }
+    nav { justify-content:center; }
+    .contact-box { padding:25px; }
+    .contact-heading h1 { font-size:34px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NORELLE.</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="project.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <button id="themeButton" onclick="toggleMode()">🌙 Dark Mode</button>
+</header>
+
+<main>
+
+    <div class="contact-heading">
+        <h1>Get In Touch</h1>
+
+        <p>
+            Thank you for visiting my personal portfolio.
+            I would be happy to connect with you.
+        </p>
+    </div>
+
+    <div class="contact-box">
+
+        <div class="contact-item">
+            <h3>Full Name</h3>
+            <p>Norelle Baring</p>
+        </div>
+
+        <div class="contact-item">
+            <h3>University</h3>
+            <p>Shu-Te University</p>
+        </div>
+
+        <div class="contact-item">
+            <h3>School Email</h3>
+            <p>
+                <a href="mailto:s25101336@stu.edu.tw">
+                    s25101336@stu.edu.tw
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-item">
+            <h3>Contact Information</h3>
+            <p>
+                For academic and project-related inquiries,
+                please contact me through my school email.
+            </p>
+        </div>
+
+        <a class="email-button"
+           href="mailto:s25101336@stu.edu.tw">
+            Send Me an Email
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Norelle Baring | Contact</p>
+</footer>
+
+<script>
+function applyTheme() {
+    const theme = localStorage.getItem("norelle-theme") || "light";
+    document.body.classList.toggle("dark", theme === "dark");
+
+    document.getElementById("themeButton").textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+function toggleMode() {
+    const isDark = document.body.classList.toggle("dark");
+    localStorage.setItem("norelle-theme", isDark ? "dark" : "light");
+    applyTheme();
+}
+
+applyTheme();
+</script>
+
+</body>
+</html>

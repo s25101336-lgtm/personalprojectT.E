@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Norelle Baring</title>
+
+<style>
+:root {
+    --bg:#F5EBDD;
+    --card:#FFFDF8;
+    --text:#3B2630;
+    --accent:#A83246;
+    --navy:#701F32;
+    --muted:#806B6B;
+    --line:#E8D5C9;
+}
+
+body.dark {
+    --bg:#21151A;
+    --card:#342128;
+    --text:#F8EEE5;
+    --accent:#D66A78;
+    --navy:#160D11;
+    --muted:#D0B9B8;
+    --line:#563641;
+}
+*
+{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    transition:background .3s,color .3s;
+}
+
+header {
+    background:var(--navy);
+    color:white;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    color:#F5EBDD;
+    font-size:25px;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+nav {
+    display:flex;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
+nav a:hover,
+nav a.active {
+    color:#E7B9B5;
+}
+
+button {
+    background:var(--accent);
+    color:white;
+    border:0;
+    border-radius:25px;
+    padding:11px 20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover {
+    opacity:.85;
+}
+
+main {
+    max-width:1150px;
+    margin:55px auto;
+    padding:20px;
+}
+
+.intro {
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.intro .eyebrow {
+    color:var(--accent);
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    letter-spacing:4px;
+    font-weight:bold;
+}
+
+.intro h1 {
+    font-size:43px;
+    color:var(--navy);
+    margin:10px 0;
+}
+
+body.dark .intro h1,
+body.dark .card h2 {
+    color:#E7B9B5;
+}
+
+.intro p {
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+}
+
+.projects {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:28px;
+}
+
+.card {
+    background:var(--card);
+    padding:32px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    border-top:5px solid var(--accent);
+    box-shadow:0 8px 25px #4B1E2808;
+    transition:transform .3s,box-shadow .3s;
+}
+
+.card:hover {
+    transform:translateY(-7px);
+    box-shadow:0 15px 30px #4B1E2818;
+}
+
+.number {
+    color:var(--accent);
+    font-family:Arial,sans-serif;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.card h2 {
+    color:var(--navy);
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.card p {
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
+.tag {
+    display:inline-block;
+    background:var(--bg);
+    color:var(--accent);
+    padding:6px 12px;
+    border-radius:20px;
+    margin:18px 5px 0 0;
+    font-family:Arial,sans-serif;
+    font-size:11px;
+}
+
+.note {
+    margin-top:35px;
+    background:var(--card);
+    border-left:4px solid var(--accent);
+    padding:22px;
+    color:var(--muted);
+    font-family:Arial,sans-serif;
+    border-radius:8px;
+}
+
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:65px;
+    font-family:Arial,sans-serif;
+}
+
+@media(max-width:700px) {
+    header {
+        justify-content:center;
+        text-align:center;
+    }
+
+    nav {
+        justify-content:center;
+    }
+
+    .intro h1 {
+        font-size:33px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NORELLE.</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="project.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <button id="themeButton" type="button">🌙 Dark Mode</button>
+</header>
+
+<main>
+
+    <div class="intro">
+        <p class="eyebrow">CREATIVITY • LEARNING • TECHNOLOGY</p>
+        <h1>My Projects</h1>
+        <p>
+            A collection of academic project ideas
+            and technology-based concepts.
+        </p>
+    </div>
+
+    <div class="projects">
+
+        <div class="card">
+            <div class="number">PROJECT 01</div>
+            <h2>Library Management System</h2>
+            <p>
+                A proposed digital system designed to
+                organize library books, monitor borrowing
+                records, and make book information easier
+                to manage.
+            </p>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+        </div>
+
+        <div class="card">
+            <div class="number">PROJECT 02</div>
+            <h2>Online Learning Platform</h2>
+            <p>
+                A proposed educational website where
+                students can explore learning materials,
+                discover courses, and organize their
+                educational activities.
+            </p>
+            <span class="tag">Education</span>
+            <span class="tag">Web Design</span>
+            <span class="tag">UI/UX</span>
+        </div>
+
+        <div class="card">
+            <div class="number">PROJECT 03</div>
+            <h2>Event Management System</h2>
+            <p>
+                A proposed website for organizing events,
+                managing schedules, and keeping track of
+                event registration information.
+            </p>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Web Development</span>
+        </div>
+
+    </div>
+
+    <div class="note">
+        <strong>Project Note:</strong>
+        These are proposed academic project concepts
+        that can be developed and improved through
+        future learning and practice.
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Norelle Baring | My Projects</p>
+</footer>
+
+<script>
+const themeButton = document.getElementById("themeButton");
+
+function applyTheme() {
+    let theme = "light";
+
+    try {
+        theme = localStorage.getItem("norelle-theme") || "light";
+    } catch (error) {
+        theme = "light";
+    }
+
+    document.body.classList.toggle("dark", theme === "dark");
+    themeButton.textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+themeButton.addEventListener("click", function() {
+    const isDark = document.body.classList.toggle("dark");
+
+    themeButton.textContent =
+        isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+    try {
+        localStorage.setItem("norelle-theme", isDark ? "dark" : "light");
+    } catch (error) {
+        // Theme still works for the current page.
+    }
+});
+
+applyTheme();
+</script>
+
+</body>
+</html>
